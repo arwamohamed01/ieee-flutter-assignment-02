@@ -1,0 +1,28 @@
+void main() {
+  int count = 0;
+  for (int size = 1; size <= 3; size++) {
+    int price = 0;
+    String name = '';
+    if (size == 1) {
+      name = 'Small';
+      price = 50;
+    } else if (size == 2) {
+      name = 'Medium';
+      price = 60;
+    } else {
+      name = 'Large';
+      price = 70;
+    }
+    for (int shots = 0; shots <= 3; shots++) {
+      int total = price + (shots * 10);
+      if (name == 'Large' && shots > 0) {
+        total = total - 10;
+      }
+      print('$name | shots: $shots | price: $total');
+      if (total > 70) {
+        count++;
+      }
+    }
+  }
+  print('Drinks above 70 EGP: $count');
+}
